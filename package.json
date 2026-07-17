@@ -1,0 +1,27 @@
+{
+  "name": "afyaguide-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @afyaguide/web dev",
+    "build": "pnpm --filter @afyaguide/web build",
+    "lint": "pnpm --filter @afyaguide/web lint && pnpm lint:python",
+    "lint:python": "uv run ruff check pipelines",
+    "typecheck": "pnpm --filter @afyaguide/web typecheck",
+    "test": "pnpm --filter @afyaguide/web test && pnpm test:python",
+    "test:python": "uv run pytest",
+    "test:e2e": "pnpm --filter @afyaguide/web test:e2e",
+    "db:start": "supabase start",
+    "db:migrate": "supabase migration up --local",
+    "ingest": "uv run python -m pipelines.ingest --check",
+    "eval": "uv run python -m pipelines.evaluate --check",
+    "eval:report": "uv run python -m pipelines.evaluate --report"
+  },
+  "devDependencies": {
+    "supabase": "^2.39.2"
+  }
+}

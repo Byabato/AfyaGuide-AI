@@ -51,6 +51,51 @@ Phase 1 defines the product and engineering contract before implementation:
 
 <<<<<<< HEAD
 Every proposed feature must be classified as **supported**, **later**, or **excluded** before implementation. See the classification rules in the product scope. A feature is not accepted merely because a model or framework makes it easy to add.
+
+## Repository scaffold
+
+The repository currently contains the verified Phase 2 application and pipeline
+scaffold. Ingestion, retrieval, agent behavior, and evaluation metrics are not
+implemented yet; their commands report that status explicitly.
+
+### Prerequisites
+
+- Node.js 20 or newer
+- pnpm 10.15.1 through Corepack
+- Python 3.12–3.14
+- [uv](https://docs.astral.sh/uv/)
+- Docker only when running the local Supabase stack
+
+### Install and verify
+
+```text
+pnpm install --frozen-lockfile
+uv sync --frozen
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+Copy `.env.example` to a local `.env` file only when running services. Environment
+files are ignored by Git. The production server validates required server-side
+configuration at startup, while tests use explicit mock values.
+
+### Command surface
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the Next.js development server |
+| `pnpm build` | Build the production web application |
+| `pnpm lint` | Run ESLint and Ruff |
+| `pnpm typecheck` | Run strict TypeScript checks |
+| `pnpm test` | Run Vitest and Pytest |
+| `pnpm test:e2e` | Run Playwright browser tests |
+| `pnpm db:start` | Start local Supabase; requires Docker |
+| `pnpm db:migrate` | Apply local Supabase migrations |
+| `pnpm ingest` | Run the ingestion command surface |
+| `pnpm eval` | Run the evaluation command surface |
+| `pnpm eval:report` | Generate the evaluation-report artifact |
 =======
 Every proposed feature must be classified as **supported**, **later**, or **excluded** before implementation. See the classification rules in the product scope.
 
