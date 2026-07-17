@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description: "Evidence-backed briefings from curated public WHO guidance.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>

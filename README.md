@@ -14,19 +14,19 @@ The current phase defines the product and engineering contract before implementa
 
 ## V1 decision summary
 
-| Area | Decision |
-| --- | --- |
-| Intended user | Public-health staff member preparing an internal briefing |
-| Knowledge boundary | Curated, versioned public WHO publications only |
-| Agent design | One bounded agent; no agent-to-agent delegation |
-| Retrieval | Hybrid semantic and lexical search |
-| Evidence | Passage-level citations resolved from stored metadata |
-| Hosted inference | Groq Free with `openai/gpt-oss-120b` |
-| Local portability | Ollama provider adapter |
-| Data platform | Supabase Free Postgres, pgvector, and Edge embeddings |
-| Web hosting | Vercel Hobby |
-| Public capacity | Strict per-visitor and global daily live-request limits |
-| Required spend | Zero; no payment method is part of the design |
+| Area               | Decision                                                  |
+| ------------------ | --------------------------------------------------------- |
+| Intended user      | Public-health staff member preparing an internal briefing |
+| Knowledge boundary | Curated, versioned public WHO publications only           |
+| Agent design       | One bounded agent; no agent-to-agent delegation           |
+| Retrieval          | Hybrid semantic and lexical search                        |
+| Evidence           | Passage-level citations resolved from stored metadata     |
+| Hosted inference   | Groq Free with `openai/gpt-oss-120b`                      |
+| Local portability  | Ollama provider adapter                                   |
+| Data platform      | Supabase Free Postgres, pgvector, and Edge embeddings     |
+| Web hosting        | Vercel Hobby                                              |
+| Public capacity    | Strict per-visitor and global daily live-request limits   |
+| Required spend     | Zero; no payment method is part of the design             |
 
 ## Engineering contract
 
@@ -41,9 +41,16 @@ Every proposed feature must be classified as **supported**, **later**, or **excl
 
 ## Repository scaffold
 
-The repository currently contains the verified Phase 2 application and pipeline
-scaffold. Ingestion, retrieval, agent behavior, and evaluation metrics are not
-implemented yet; their commands report that status explicitly.
+The repository now contains a working vertical-slice MVP: a reviewed local WHO
+corpus, bounded retrieval, policy checks, request-scoped citation validation,
+API routes, and an evidence-first browser interface. It runs without credentials
+in a clearly labelled deterministic evidence mode. When `LLM_PROVIDER=groq` and
+`GROQ_API_KEY` are configured, the same pipeline uses GPT-OSS 120B for synthesis.
+
+The current MVP deliberately uses a versioned in-repository index so it remains
+runnable without Docker or cloud credentials. Supabase ingestion, pgvector
+retrieval, public quotas, and the full evaluation harness remain subsequent
+implementation phases; they are not presented as completed work.
 
 ### Prerequisites
 
@@ -68,18 +75,31 @@ Copy `.env.example` to a local `.env` file only when running services. Environme
 files are ignored by Git. The production server validates required server-side
 configuration at startup, while tests use explicit mock values.
 
+For the credential-free MVP, start the application with `pnpm dev`; it defaults
+to deterministic evidence synthesis. To test hosted generation, set
+`LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL=openai/gpt-oss-120b` in an
+ignored local environment file.
+
+### MVP API
+
+| Endpoint                 | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| `GET /api/v1/health`     | Report corpus and active inference mode            |
+| `GET /api/v1/sources`    | List approved source metadata                      |
+| `POST /api/v1/questions` | Validate, retrieve, synthesize, and cite an answer |
+
 ### Command surface
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start the Next.js development server |
-| `pnpm build` | Build the production web application |
-| `pnpm lint` | Run ESLint and Ruff |
-| `pnpm typecheck` | Run strict TypeScript checks |
-| `pnpm test` | Run Vitest and Pytest |
-| `pnpm test:e2e` | Run Playwright browser tests |
-| `pnpm db:start` | Start local Supabase; requires Docker |
-| `pnpm db:migrate` | Apply local Supabase migrations |
-| `pnpm ingest` | Run the ingestion command surface |
-| `pnpm eval` | Run the evaluation command surface |
+| Command            | Purpose                                 |
+| ------------------ | --------------------------------------- |
+| `pnpm dev`         | Start the Next.js development server    |
+| `pnpm build`       | Build the production web application    |
+| `pnpm lint`        | Run ESLint and Ruff                     |
+| `pnpm typecheck`   | Run strict TypeScript checks            |
+| `pnpm test`        | Run Vitest and Pytest                   |
+| `pnpm test:e2e`    | Run Playwright browser tests            |
+| `pnpm db:start`    | Start local Supabase; requires Docker   |
+| `pnpm db:migrate`  | Apply local Supabase migrations         |
+| `pnpm ingest`      | Run the ingestion command surface       |
+| `pnpm eval`        | Run the evaluation command surface      |
 | `pnpm eval:report` | Generate the evaluation-report artifact |

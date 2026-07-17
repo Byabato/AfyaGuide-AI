@@ -1,3 +1,47 @@
-# Source records are added in Phase 3 after canonical URLs and inclusion
-# rationales have been verified. An empty list is valid scaffold data.
-[]
+- id: who-ai-ethics-2021
+  title: Ethics and governance of artificial intelligence for health
+  publisher: World Health Organization
+  publication_date: 2021-06-28
+  canonical_url: https://www.who.int/publications/i/item/9789240029200
+  source_type: publication
+  language: en
+  topics: [responsible-ai, ethics, governance]
+  reason_for_inclusion: Foundational WHO principles for ethical AI in health.
+  retrieval_status: approved
+  last_verified_at: 2026-07-17
+
+- id: who-lmm-guidance-2024
+  title: "Ethics and governance of artificial intelligence for health: guidance on large multi-modal models"
+  publisher: World Health Organization
+  publication_date: 2024-01-18
+  canonical_url: https://www.who.int/publications/i/item/9789240084759
+  source_type: publication
+  language: en
+  topics: [generative-ai, multimodal-models, governance]
+  reason_for_inclusion: Applies WHO's ethical framework to generative and multimodal models.
+  retrieval_status: approved
+  last_verified_at: 2026-07-17
+
+- id: who-europe-data-governance-2025
+  title: Health data governance in the age of artificial intelligence
+  publisher: WHO Regional Office for Europe
+  publication_date: 2025-03-20
+  canonical_url: https://www.who.int/europe/publications/i/item/WHO-EURO-2025-11462-51234-78079
+  source_type: publication
+  language: en
+  topics: [health-data, privacy, equity, governance]
+  reason_for_inclusion: Connects trustworthy AI with data quality, privacy, equity and human rights.
+  retrieval_status: approved
+  last_verified_at: 2026-07-17
+
+- id: who-europe-readiness-2025
+  title: "Artificial intelligence is reshaping health systems: state of readiness across the WHO European Region"
+  publisher: WHO Regional Office for Europe
+  publication_date: 2025-11-19
+  canonical_url: https://www.who.int/europe/publications/i/item/WHO-EURO-2025-12707-52481-81028
+  source_type: publication
+  language: en
+  topics: [readiness, health-systems, governance, workforce]
+  reason_for_inclusion: Provides regional evidence about adoption, governance and readiness gaps.
+  retrieval_status: approved
+  last_verified_at: 2026-07-17

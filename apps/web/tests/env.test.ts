@@ -23,9 +23,9 @@ describe("environment contract", () => {
   });
 
   it("requires a Groq key only for the Groq provider", () => {
-    expect(() => readServerEnv({ ...validServerEnv, LLM_PROVIDER: "groq" })).toThrow(
-      "GROQ_API_KEY",
-    );
+    expect(() =>
+      readServerEnv({ ...validServerEnv, LLM_PROVIDER: "groq" }),
+    ).toThrow("GROQ_API_KEY");
   });
 
   it("exposes only the explicitly public Supabase URL to client validation", () => {
